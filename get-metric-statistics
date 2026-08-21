@@ -1,0 +1,20 @@
+# VPC Endpoint Cost Analysis
+ 
+## Baseline NAT Gateway Metrics
+| Metric | Before Endpoints | After Endpoints |
+|--------|-----------------|-----------------|
+| BytesOutToDestination | X bytes | X bytes |
+| BytesOutToSource | X bytes | X bytes |
+ 
+## Monthly Cost Projection
+| Traffic Type | Volume | Before (NAT GW) | After (Endpoint) | Savings |
+|-------------|--------|------------------|-------------------|---------|
+| S3          | X GB   | $X.XX            | $0.00             | $X.XX   |
+| DynamoDB    | X GB   | $X.XX            | $0.00             | $X.XX   |
+| Other       | X GB   | $X.XX            | $X.XX             | $0.00   |
+ 
+## Recommendations
+1. Deploy Gateway endpoints in all VPCs — they are free with no downside
+2. Audit NAT Gateway traffic to identify remaining high-volume destinations
+3. Evaluate Interface endpoints for services with >50 GB/month through NAT
+4. Consider removing NAT Gateways entirely if all traffic can use endpoints
