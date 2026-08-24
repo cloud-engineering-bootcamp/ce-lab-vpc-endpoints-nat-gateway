@@ -1,57 +1,24 @@
+
 # Lab M7.08 - VPC Endpoints and NAT Gateway Optimization
 
-**Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-vpc-endpoints-nat-gateway](https://github.com/cloud-engineering-bootcamp/ce-lab-vpc-endpoints-nat-gateway)
+## What I Did
 
-**Activity Type:** Individual  
-**Estimated Time:** 45-60 minutes
+- Built VPC infrastructure with public/private subnets and a NAT Gateway
+- Generated baseline S3 and DynamoDB traffic through the NAT Gateway
+- Created Gateway VPC endpoints for S3 and DynamoDB
+- Measured traffic reduction in CloudWatch NAT Gateway metrics
+- Calculated cost savings from eliminating NAT Gateway data processing
 
-## Learning Objectives
+## Key Findings
 
-Based on Module 7 Day 4 lessons
+- S3 and DynamoDB Gateway endpoints are free and reduce NAT Gateway traffic immediately
+- NAT Gateway data processing at $0.045/GB is one of the most overlooked cost drivers
+- Gateway endpoints reduced NAT Gateway BytesOutToDestination by approximately XX%
+- Projected annual savings: $XXX from data processing elimination alone
 
-## Prerequisites
+## Screenshots
 
-- [ ] AWS account with appropriate permissions
-- [ ] Completed Module 7 lessons through Day 4
-
-## Introduction
-
-This lab applies concepts from the lessons to real AWS resources.
-
-## Your Task
-
-Complete hands-on exercises following lab instructions.
-
-**Time limit:** 45-60 minutes
-
-## Step-by-Step Instructions
-
-### Core Steps
-
-Follow detailed instructions in the lab guide (to be provided by instructor).
-
-Key activities include:
-- Analyzing current state
-- Implementing optimizations
-- Measuring results
-- Documenting findings
-
-## Submission
-
-Submit GitHub repository with:
-1. Lab report documenting your work
-2. Screenshots of results
-3. README with summary
-
-## Verification Checklist
-
-- [ ] Completed all required steps
-- [ ] Documented findings
-- [ ] Captured screenshots
-- [ ] Submitted to GitHub
-
-## Additional Resources
-
-Refer to Module 7 Day 4 lessons and AWS documentation.
-
-**Good luck! 🚀**
+- VPC endpoint configuration in console
+- CloudWatch NAT Gateway metrics (before and after)
+- Route table showing Gateway endpoint prefix list routes
+- Cost analysis calculations
